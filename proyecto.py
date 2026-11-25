@@ -1,10 +1,13 @@
 rojo = ("charizard", "gengar", "pikachu", "dragonite", "gyarados", "machamp")
-azul = ("benasour", "hooundom", "abra", "blastoise", "raichu", "zubat")
+azul = ("venasaur", "hooundom", "abra", "blastoise", "raichu", "zubat")
 jugador = ["bulbasur"]
 equipos = {"rojo" : rojo, "azul" : azul, "jugador" : jugador}
 
-def Introducir(equipos):
-    x = input("Introduce un pokemon: ")
+def Introducir(datos):
+
+    print("Estas en el equipo de jugador")
+
+    x = input("Pokemon a capturar: ")
     x = x.replace(" ","")
 
     if x == "":
@@ -15,15 +18,48 @@ def Introducir(equipos):
 
     nuevo_poke = x.lower()
 
-    equipos["jugador"].append(nuevo_poke)
+    datos["jugador"].append(nuevo_poke)
     print("Pokemon añadido a el equipo del jugador")
 
-def buscar(equipos):
+def Buscar(datos):
     x = input("Dime el personaje (rojo, azul, jugador): ")
     x = x.lower()
 
+    if x in datos:
+        print(f"El equipo de {x} es {datos[x]}")
+    else:
+        print(f"Error: no se encontro el equipo de {x}")
 
-# Introducir(equipos)
+def Modificar(datos):
+    print("Estas en el equipo de jugador. Equipo actual")
+    for i, poke in enumerate(datos["jugador"]):
+        print(f"  {i + 1} -> {poke}")
 
-for clave, valor in equipos.items():
-    print(clave, "→", valor)
+    try:
+        posicion = int(print("Dime la posicion a del pokemon que quieres cambiar: "))
+        newPoke = print("Nuevo Pokemon: ").lower()
+        posicion = posicion - 1
+        newPoke = newPoke.remplace(" ","")
+
+        if newPoke == "":
+            return print("No puede dejar el campo de nuevo pokemon vacia")
+        elif not newPoke.isalpha():
+            return print("No puede introducir numeros o caracteres especiales. SOLO LETRAS")
+
+        
+    except ValueError:
+        print("Error: La posicion debe ser un valor entre 1 - 6")
+    except IndexError:
+        print("Error: Ese número de posición no existe en tu equipo.")
+
+def Eliminar(datos):
+    print("Estas en el equipo de jugador. Equipo actual")
+    for i, poke in enumerate(datos["jugador"]):
+        print(f"  {i + 1} -> {poke}")
+    
+    posicion = int(print("Dime la posicion a del pokemon que quieres cambiar: "))
+    
+
+def MostrarTodo(datos):
+    for clave, valor in datos.items():
+        print(clave, "→", valor)
